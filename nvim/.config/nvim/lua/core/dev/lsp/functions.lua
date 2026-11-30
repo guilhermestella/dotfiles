@@ -97,4 +97,14 @@ function M.toggle_inlay_hints()
     vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 end
 
+function M.source_lsps()
+    local lsps_path = vim.fn.stdpath "config" .. "/lua/core/dev/lsp"
+    for _, module in ipairs(vim.fn.readdir(lsps_path)) do
+        local path = lsps_path .. "/" .. module
+        if vim.fn.isdirectory(path) == 1 then
+            require("core.dev.lsp." .. module)
+        end
+    end
+end
+
 return M
