@@ -4,6 +4,7 @@ node = "26"
 python = "3"
 rust = "1"
 usage = "latest"
+tree-sitter = "latest"
 
 [tasks.setup]
 run = """
