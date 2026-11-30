@@ -1,26 +1,15 @@
-local function jest_parser(args)
-    local include = args:match "%-%-include=[\"'](.-)[\"']"
-    local filter = args:match "%-%-filter=[\"'](.-)[\"']"
-    if not (include and filter) then
-        return nil
-    end
-    return string.format("'%s' --testNamePattern='%s'", include, filter)
-end
+local fn = require "core.debug.functions"
 
-return function(_, args)
-    local path = vim.fn.getcwd() .. "/node_modules/.bin"
-    local runners = {
-        jest = {
-            bin = path .. "/jest",
-            parser = jest_parser,
-        },
+return function(runner, args)
+    local arg = fn.split_args(args)
+
+    return {
+        type = "pwa-node",
+        request = "launch",
+        name = "ng test",
+        cwd = "${workspaceFolder}",
+        program = "${workspaceFolder}" .. "/node_modules/.bin/" .. runner,
+        args = arg,
+        console = "integratedTerminal",
     }
-    for runner, config in pairs(runners) do
-        if vim.fn.executable(config.bin) == 1 then
-            local parsed = config.parser(args)
-            return require("core.debug.runners." .. runner)(runner, parsed)
-        end
-    end
-    vim.notify("Could not find ng runners in node_modules", vim.log.levels.ERROR)
-    return nil
 end
