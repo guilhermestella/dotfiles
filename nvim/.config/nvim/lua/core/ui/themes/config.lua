@@ -33,4 +33,4 @@ require("vscode").setup {
 vim.g.gruvbox_transparent_bd = 1
 vim.g.gruvbox_material_transparent_background = 2
 
-vim.cmd.colorscheme "jellybeans"
+vim.cmd.colorscheme "vscode"
