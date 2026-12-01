@@ -5,7 +5,7 @@
     "mode": "dark"
   },
   "keybinds": {
-    "leader": "ctrl+w",
+    "leader": "ctrl+x",
     "app.exit": "ctrl+d",
     "agent.cycle": "tab",
     "agent.cycle.reverse": "shift+tab",
