@@ -2,6 +2,7 @@ local fn = require "core.debug.functions"
 
 return function(runner, args)
     local arg = fn.split_args(args)
+    table.insert(arg, "--watch=false")
 
     return {
         type = "pwa-node",
