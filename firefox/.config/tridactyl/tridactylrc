@@ -2,27 +2,23 @@
 set configversion 2.0
 set update.lastchecktime 1796475344437
 set allowautofocus false
+set smoothscroll true
+set scrollduration 400
 
 " Binds
 unbind J
 unbind K
-bind <M-k> tabnext_gt
-bind <M-j> tabprev
 bind <A-j> tabnext
 bind <A-k> tabprev
-unbind q
-bind <C-q> tabclose
-bind <C-n> fillcmdline tabopen
+bind q tabclose
 unbind t
-bind <C-N> fillcmdline open
 bind <A-J> tabmove +1
 bind <A-K> tabmove -1
 bind r reload
 bind R reloadhard
-unbind u
-unbind U
-bind <C-u> undo
-bind <C-Q> tabonly
+bind Q tabonly
+bind O fillcmdline tabopen
+unbind d
 bind --mode=ex <C-n> ex.next_completion
 bind --mode=ex <C-p> ex.prev_completion
 bind --mode=ex <C-w> text.backward_kill_word
