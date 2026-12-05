@@ -1,6 +1,7 @@
 " General Settings
 set configversion 2.0
 set update.lastchecktime 1796475344437
+set allowautofocus false
 
 " Binds
 unbind J
