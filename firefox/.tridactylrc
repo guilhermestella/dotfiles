@@ -1,0 +1,31 @@
+" General Settings
+set configversion 2.0
+set update.lastchecktime 1796475344437
+
+" Binds
+unbind J
+unbind K
+bind <M-k> tabnext_gt
+bind <M-j> tabprev
+bind <A-j> tabnext
+bind <A-k> tabprev
+unbind q
+bind <C-q> tabclose
+bind <C-n> fillcmdline tabopen
+unbind t
+bind <C-N> fillcmdline open
+bind <A-J> tabmove +1
+bind <A-K> tabmove -1
+bind r reload
+bind R reloadhard
+unbind u
+unbind U
+bind <C-u> undo
+bind <C-Q> tabonly
+bind --mode=ex <C-n> ex.next_completion
+bind --mode=ex <C-p> ex.prev_completion
+bind --mode=ex <C-w> text.backward_kill_word
+bind --mode=ex <C-a> text.beginning_of_line
+
+" For syntax highlighting see https://github.com/tridactyl/vim-tridactyl
+" vim: set filetype=tridactyl
