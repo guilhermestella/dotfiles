@@ -3,6 +3,8 @@ local snacks = require "snacks"
 
 local M = {}
 
+local multicursor_namespace = vim.api.nvim_create_namespace "nvim.multicursor"
+
 function M.close_float_window()
     local win = vim.api.nvim_get_current_win()
     local config = vim.api.nvim_win_get_config(win)
@@ -19,8 +21,9 @@ function M.close_float_window()
         end
     end
 
-    -- otherwise, just clear search highlights
+    -- otherwise, just clear search highlights and multicursors
     vim.cmd "nohlsearch"
+    vim.api.nvim_buf_clear_namespace(0, multicursor_namespace, 0, -1)
 end
 
 M.resize_left = sp.resize_left
