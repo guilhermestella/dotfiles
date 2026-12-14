@@ -10,6 +10,7 @@ set argtextobj
 set textobj-entire
 set functiontextobj
 set commentary
+set multiple-cursors
 
 " ════════════════════════════════════════════════════════════════════════════
 " Global
@@ -102,6 +103,16 @@ map * *N<Action>(HighlightUsagesInFile)
 " Toggle Inlay Hints
 map <leader>ti <Action>(ToggleInlayHintsGloballyAction)
 
+" Multicursor
+let g:multi_cursor_use_default_mapping = 0
+nmap <C-q> <Plug>NextWholeOccurrence
+xmap <C-q> <Plug>NextWholeOccurrence
+" xmap <M-Q> <Plug>SkipOccurrence
+nmap ]C <Plug>NextOccurrence
+xmap ]C <Plug>NextOccurrence
+nmap Q <Action>(EditorCloneCaretBelow)
+xmap Q <Action>(EditorAddCaretPerSelectedLine)
+
 " ════════════════════════════════════════════════════════════════════════════
 " Fold
 " ════════════════════════════════════════════════════════════════════════════
@@ -141,12 +152,6 @@ map <C-u> <C-u>zz
 
 " Scratch File
 map <M-i> <Action>(NewScratchFile)
-
-" Jump
-nmap f <Action>(flash.search)
-xmap f <Action>(flash.search)
-nmap F <Action>(flash.treesitter)
-xmap F <Action>(flash.treesitter)
 
 " ════════════════════════════════════════════════════════════════════════════
 " Diagnostic
@@ -244,5 +249,5 @@ let g:NERDTreeMapCloseChildren='c'
 let g:NERDTreeMapPaste='p'
 let g:NERDTreeMapRename='r'
 map <M-1> :NERDTreeFocus<CR>
-map <M-q> :NERDTreeFind<CR>
+map <M-`> :NERDTreeFind<CR>
 map <M-4> <Action>(ActivateStructureToolWindow)
