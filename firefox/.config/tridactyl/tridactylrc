@@ -19,6 +19,10 @@ bind R reloadhard
 bind Q tabonly
 bind O fillcmdline tabopen
 unbind d
+bind N findnext -1
+bind n findnext 1
+bind / fillcmdline find
+bind ? fillcmdline find -?
 bind --mode=ex <C-n> ex.next_completion
 bind --mode=ex <C-p> ex.prev_completion
 bind --mode=ex <C-w> text.backward_kill_word
