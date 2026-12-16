@@ -17,7 +17,6 @@ local installer_opts = {
         "lua_ls",
         "marksman",
         "rust-analyzer",
-        "ts_ls",
         "vtsls",
         "vue_ls",
         "yaml-language-server",
@@ -43,8 +42,14 @@ local installer_opts = {
     },
 }
 
+local config_opts = {
+    automatic_enable = {
+        exclude = { "ts_ls" },
+    },
+}
+
 mason.setup()
-mason_lspconfig.setup()
+mason_lspconfig.setup(config_opts)
 mason_installer.setup(installer_opts)
 mason_dap.setup()
 fn.source_lsps()

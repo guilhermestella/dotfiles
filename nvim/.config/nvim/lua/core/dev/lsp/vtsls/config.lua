@@ -15,8 +15,22 @@ vim.lsp.config("vtsls", {
                 globalPlugins = {
                     vue_plugin,
                 },
+                autoUseWorkspaceTsdk = true,
             },
         },
+        typescript = {
+            inlayHints = {
+                parameterNames = { enabled = "literals" },
+                parameterTypes = { enabled = true },
+            },
+            updateImportsOnFileMove = { enabled = "always" },
+        },
+        javascript = {
+            updateImportsOnFileMove = { enabled = "always" },
+        },
+    },
+    commands = {
+        ["_typescript.didOrganizeImports"] = function() end,
     },
     filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" },
 })
