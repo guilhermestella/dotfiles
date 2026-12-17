@@ -7,7 +7,6 @@ local seto = vim.opt
 set.updatetime = 500
 set.number = true
 set.relativenumber = true
-set.numberwidth = 4 -- Keep a consistent 4-column gutter
 set.wrap = false
 set.breakindent = true -- Wrapped lines preserve indentation
 set.linebreak = true -- Wrap lines at word boundaries
