@@ -50,3 +50,10 @@ vim.api.nvim_create_autocmd("TextYankPost", {
         vim.hl.on_yank { timeout = 200, visual = true }
     end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+    group = win_group,
+    pattern = "help",
+    desc = "Open help in a vertical split",
+    command = "wincmd L",
+})
