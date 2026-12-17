@@ -16,13 +16,13 @@ y = 0
 
 [font]
 size = 10
-normal.family = "JetBrainsMono Nerd Font"
+normal.family = "JetBrains Mono"
 normal.style = "Medium"
-bold.family = "JetBrainsMono Nerd Font"
+bold.family = "JetBrains Mono"
 bold.style = "Bold"
-italic.family = "JetBrainsMono Nerd Font"
+italic.family = "JetBrains Mono"
 italic.style = "Medium Italic"
-bold_italic.family = "JetBrainsMono Nerd Font"
+bold_italic.family = "JetBrains Mono"
 bold_italic.style = "Bold Italic"
 
 [keyboard]
