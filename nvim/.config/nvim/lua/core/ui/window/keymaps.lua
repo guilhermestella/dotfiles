@@ -12,10 +12,10 @@ set("n", "<M-Right>", fn.resize_right)
 -- ════════════════════════════════════════════════════════════════════════════
 -- Navigate between panes
 -- ════════════════════════════════════════════════════════════════════════════
-set("n", "<C-h>", fn.move_cursor_left)
-set("n", "<C-j>", fn.move_cursor_down)
-set("n", "<C-k>", fn.move_cursor_up)
-set("n", "<C-l>", fn.move_cursor_right)
+set("n", "<C-w>h", fn.move_cursor_left)
+set("n", "<C-w>j", fn.move_cursor_down)
+set("n", "<C-w>k", fn.move_cursor_up)
+set("n", "<C-w>l", fn.move_cursor_right)
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- Navigate inside buffer
