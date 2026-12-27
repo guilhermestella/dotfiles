@@ -46,6 +46,11 @@ font-style-italic = "Medium Italic"
 font-family-bold-italic = "JetBrains Mono"
 font-style-bold-italic = "Bold Italic"
 
+# Disable font ligatures
+font-feature = -calt
+font-feature = -liga
+font-feature = -dlig
+
 # Cell & icon sizing
 adjust-cell-width = -10%
 adjust-icon-height = -60%
