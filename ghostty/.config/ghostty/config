@@ -16,6 +16,10 @@ keybind = ctrl+shift+q=unbind
 keybind = alt+arrow_left=unbind
 keybind = alt+arrow_right=unbind
 
+# Alt + Shift mod
+keybind = alt+shift+h=text:\x1bH
+keybind = alt+shift+l=text:\x1bL
+
 # Config
 copy-on-select = clipboard
 window-decoration = false
