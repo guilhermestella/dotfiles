@@ -1,0 +1,14 @@
+{
+  "tui.editor.historyPrevious": ["ctrl+p"],
+  "tui.editor.historyNext": ["ctrl+n"],
+  "tui.select.up": ["up", "ctrl+p"],
+  "tui.select.down": ["down", "ctrl+n"],
+  "app.exit": ["ctrl+q"],
+  "app.session.new": [],
+  "app.session.toggleNamedFilter": ["ctrl+l"],
+  "app.session.togglePath": ["ctrl+f"],
+  "app.model.cycleForward": ["alt+p"],
+  "tui.altScreen.bottom": ["ctrl+d"],
+  "tui.altScreen.lineUp": ["ctrl+y"],
+  "tui.altScreen.lineDown": ["ctrl+e"]
+}

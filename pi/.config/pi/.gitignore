@@ -1,0 +1,13 @@
+# Plugins
+/agent/npm/
+/agent/extensions
+
+# Local
+/agent/sessions/
+/agent/models-store.json
+
+# Tokens
+/agent/auth.json
+
+# Logs
+/agent/pi-voice.log
