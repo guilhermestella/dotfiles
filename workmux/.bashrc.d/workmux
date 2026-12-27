@@ -1,0 +1,3 @@
+eval "$(workmux completions bash)"
+alias wm='workmux'
+complete -F _workmux -o nosort -o bashdefault -o default wm
