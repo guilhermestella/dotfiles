@@ -1,32 +1,31 @@
-// smart-splits-backend-herdr: a herdr-app mod for smart-splits.nvim pane navigation.
+// smart-splits-backend-herdr: a herdr-app mod for smart-splits.nvim pane navigation and resizing.
 //
-// Bind in keys.json (note the dot, and the "terminal" section):
-//   "terminal": {
-//     "ctrl-h": "smart-splits-backend-herdr.left",
-//     "ctrl-j": "smart-splits-backend-herdr.down",
-//     "ctrl-k": "smart-splits-backend-herdr.up",
-//     "ctrl-l": "smart-splits-backend-herdr.right"
-//   }
+// Bind in keys.json, "terminal" section:
+//   "ctrl-h": "smart-splits-backend-herdr.left",
+//   "ctrl-j": "smart-splits-backend-herdr.down",
+//   "ctrl-k": "smart-splits-backend-herdr.up",
+//   "ctrl-l": "smart-splits-backend-herdr.right",
+//   "alt-left": "smart-splits-backend-herdr.resize-left",
+//   "alt-down": "smart-splits-backend-herdr.resize-down",
+//   "alt-up": "smart-splits-backend-herdr.resize-up",
+//   "alt-right": "smart-splits-backend-herdr.resize-right"
 //
-// On each keypress:
-//   1. If the focused terminal runs Neovim/Vim, send the key to it.
-//   2. Otherwise move focus to the neighboring pane.
-//   3. If focus did not move, send the key back to the original terminal.
+// Neovim/Vim gets the key itself. Otherwise the mod moves or resizes the pane,
+// and sends the key back to the terminal when there is nothing to act on.
 //
-// mod.json: { "place": "none" }. The mod only receives keys while the shown
-// layout contains it, e.g.:
-//   { "id": "smart-splits", "type": "block",
-//     "content": { "mod": "smart-splits-backend-herdr" }, "size": { "px": 0 } }
-//
-// Crossing from a Neovim edge split into a Herdr pane is not handled here.
+// The mod only receives keys while the shown layout contains its block.
 import { View, div } from "gpui-kit";
 import { run, focused, panes, terminals, nextCommand } from "herdr";
 
-const KEY_FOR_DIRECTION = {
-  left: "ctrl-h",
-  down: "ctrl-j",
-  up: "ctrl-k",
-  right: "ctrl-l",
+const COMMANDS = {
+  left: { key: "ctrl-h", direction: "left" },
+  down: { key: "ctrl-j", direction: "down" },
+  up: { key: "ctrl-k", direction: "up" },
+  right: { key: "ctrl-l", direction: "right" },
+  "resize-left": { key: "alt-left", direction: "left", resize: true },
+  "resize-down": { key: "alt-down", direction: "down", resize: true },
+  "resize-up": { key: "alt-up", direction: "up", resize: true },
+  "resize-right": { key: "alt-right", direction: "right", resize: true },
 };
 
 // run() applies after it returns, so wait briefly before reading focus again.
@@ -35,7 +34,10 @@ const SETTLE_MS = 16;
 function isNeovimProgram(program) {
   const key = String(program?.key ?? "").toLowerCase();
   const name = String(program?.name ?? "").toLowerCase();
-  return ["nvim", "vim"].includes(key) || ["neovim", "nvim", "vim", "gvim"].includes(name);
+  return (
+    ["nvim", "vim"].includes(key) ||
+    ["neovim", "nvim", "vim", "gvim"].includes(name)
+  );
 }
 
 // Look up the terminal itself, so layout terminal blocks are covered too.
@@ -55,21 +57,30 @@ export default class SmartSplitsBackend extends View {
     cx.spawn(async (cx) => {
       for (;;) {
         const command = await nextCommand();
-        if (Object.hasOwn(KEY_FOR_DIRECTION, command)) {
-          await this.navigate(command, cx);
+        if (Object.hasOwn(COMMANDS, command)) {
+          await this.handle(COMMANDS[command], cx);
         }
       }
     });
   }
 
-  async navigate(direction, cx) {
-    const key = KEY_FOR_DIRECTION[direction];
+  async handle({ key, direction, resize }, cx) {
     const focus = focused();
     if (!focus) return;
 
-    // Neovim, or a layout terminal block (pane.go fails there).
+    // Neovim, or a layout terminal block (pane commands fail there).
     if (!focus.pane || isNeovimProgram(focusedProgram(focus))) {
       sendKey(key, focus.terminal);
+      return;
+    }
+
+    if (resize) {
+      // A lone pane has nothing to resize against.
+      if (panes().filter((p) => p.tab === focus.tab).length < 2) {
+        sendKey(key, focus.terminal);
+      } else {
+        run("pane.resize", { direction });
+      }
       return;
     }
 

@@ -16,34 +16,10 @@
     "alt-l": "tab.next",
     "alt-]": "terminal",
     "alt-[": "terminal",
-    "alt-left": {
-      "command": "pane.resize",
-      "args": {
-        "direction": "left",
-        "px": 40
-      }
-    },
-    "alt-down": {
-      "command": "pane.resize",
-      "args": {
-        "direction": "down",
-        "px": 40
-      }
-    },
-    "alt-up": {
-      "command": "pane.resize",
-      "args": {
-        "direction": "up",
-        "px": 40
-      }
-    },
-    "alt-right": {
-      "command": "pane.resize",
-      "args": {
-        "direction": "right",
-        "px": 40
-      }
-    },
+    "alt-left": "smart-splits-backend-herdr.resize-left",
+    "alt-down": "smart-splits-backend-herdr.resize-down",
+    "alt-up": "smart-splits-backend-herdr.resize-up",
+    "alt-right": "smart-splits-backend-herdr.resize-right",
     "alt-shift-j": "terminal",
     "alt-shift-k": "terminal",
     "ctrl-,": "terminal",
@@ -67,6 +43,9 @@
     "ctrl-j": "smart-splits-backend-herdr.down",
     "ctrl-k": "smart-splits-backend-herdr.up",
     "ctrl-l": "smart-splits-backend-herdr.right",
+
+
+
     "ctrl-?": "terminal",
     "ctrl-shift-pagedown": "terminal",
     "ctrl-shift-pageup": "terminal",
