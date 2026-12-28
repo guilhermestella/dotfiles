@@ -14,3 +14,10 @@ themes/*
 !layouts/
 layouts/*
 !layouts/work.json
+
+# mods
+!mods/
+mods/*
+!mods/smart-splits-backend-herdr/
+!mods/smart-splits-backend-herdr/main.js
+!mods/smart-splits-backend-herdr/mod.json

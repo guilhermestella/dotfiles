@@ -390,6 +390,12 @@
           "children": []
         }
       ]
+    },
+    {
+      "id": "smart-splits",
+      "type": "block",
+      "content": { "mod": "smart-splits-backend-herdr" },
+      "size": { "px": 0 }
     }
   ]
 }
