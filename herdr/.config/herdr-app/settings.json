@@ -1,18 +1,6 @@
 {
   "layouts": {
-    "main": {
-      "sidebar_button": "rail",
-      "space_marks": "letter",
-      "helpers": "show",
-      "pane_gaps": "8"
-    },
-    "main-edited": {
-      "sidebar_button": "rail",
-      "space_marks": "letter",
-      "helpers": "show",
-      "pane_gaps": "8"
-    },
-    "main-edited-2": {
+    "work": {
       "sidebar_button": "rail",
       "space_marks": "letter",
       "helpers": "show",

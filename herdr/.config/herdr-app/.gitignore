@@ -13,4 +13,4 @@ themes/*
 # layouts
 !layouts/
 layouts/*
-!layouts/main.json
+!layouts/work.json
