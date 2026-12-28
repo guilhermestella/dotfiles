@@ -15,23 +15,42 @@
 //
 // The mod only receives keys while the shown layout contains its block.
 import { View, div } from "gpui-kit";
-import { run, focused, panes, terminals, nextCommand } from "herdr";
+import {
+  run,
+  focused,
+  panes,
+  terminals,
+  keys,
+  shared,
+  nextCommand,
+} from "herdr";
+
+const MOD = "smart-splits-backend-herdr";
 
 const COMMANDS = {
-  left: { key: "ctrl-h", direction: "left" },
-  down: { key: "ctrl-j", direction: "down" },
-  up: { key: "ctrl-k", direction: "up" },
-  right: { key: "ctrl-l", direction: "right" },
-  "resize-left": { key: "alt-left", direction: "left", resize: true },
-  "resize-down": { key: "alt-down", direction: "down", resize: true },
-  "resize-up": { key: "alt-up", direction: "up", resize: true },
-  "resize-right": { key: "alt-right", direction: "right", resize: true },
+  left: { direction: "left" },
+  down: { direction: "down" },
+  up: { direction: "up" },
+  right: { direction: "right" },
+  "resize-left": { direction: "left", resize: true },
+  "resize-down": { direction: "down", resize: true },
+  "resize-up": { direction: "up", resize: true },
+  "resize-right": { direction: "right", resize: true },
 };
+
+function keyFor(command) {
+  const bindings = keys().filter((b) => b.action === `${MOD}.${command}`);
+  for (const section of ["terminal", `layout:${shared("layout")}`, "global"]) {
+    const binding = bindings.find((b) => b.section === section);
+    if (binding) return binding.keys;
+  }
+  return null;
+}
 
 // run() applies after it returns, so wait briefly before reading focus again.
 const SETTLE_MS = 16;
 
-function isNeovimProgram(program) {
+function isNeovim(program) {
   const key = String(program?.key ?? "").toLowerCase();
   const name = String(program?.name ?? "").toLowerCase();
   return (
@@ -49,7 +68,7 @@ function focusedProgram(focus) {
 
 function sendKey(key, terminal) {
   // Mod panes have no terminal.
-  if (terminal) run("terminal.send_key", { keys: key, terminal });
+  if (key && terminal) run("terminal.send_key", { keys: key, terminal });
 }
 
 export default class SmartSplitsBackend extends View {
@@ -58,41 +77,41 @@ export default class SmartSplitsBackend extends View {
       for (;;) {
         const command = await nextCommand();
         if (Object.hasOwn(COMMANDS, command)) {
-          await this.handle(COMMANDS[command], cx);
+          await this.handle(command, cx);
         }
       }
     });
   }
 
-  async handle({ key, direction, resize }, cx) {
+  async handle(command, cx) {
+    const { direction, resize } = COMMANDS[command];
+    const key = keyFor(command);
     const focus = focused();
     if (!focus) return;
 
+    const passThrough = () => sendKey(key, focus.terminal);
+
     // Neovim, or a layout terminal block (pane commands fail there).
-    if (!focus.pane || isNeovimProgram(focusedProgram(focus))) {
-      sendKey(key, focus.terminal);
-      return;
-    }
+    if (!focus.pane || isNeovim(focusedProgram(focus))) return passThrough();
 
-    if (resize) {
-      // A lone pane has nothing to resize against.
-      if (panes().filter((p) => p.tab === focus.tab).length < 2) {
-        sendKey(key, focus.terminal);
-      } else {
-        run("pane.resize", { direction });
-      }
-      return;
-    }
+    if (resize) return this.resize(direction, focus, passThrough);
+    return this.move(direction, focus, passThrough, cx);
+  }
 
+  resize(direction, focus, passThrough) {
+    // A lone pane has nothing to resize against.
+    const alone = panes().filter((p) => p.tab === focus.tab).length < 2;
+    if (alone) return passThrough();
+    run("pane.resize", { direction });
+  }
+
+  async move(direction, focus, passThrough, cx) {
     run("pane.go", { direction });
     await new Promise((resolve) => cx.timer.after(SETTLE_MS, () => resolve()));
-
-    if (focused()?.pane === focus.pane) {
-      sendKey(key, focus.terminal);
-    }
+    if (focused()?.pane === focus.pane) passThrough();
   }
 
   render() {
-    return div().id("smart-splits-backend-herdr").w(0).h(0);
+    return div().id(MOD).w(0).h(0);
   }
 }
