@@ -1,0 +1,34 @@
+{
+  "layouts": {
+    "main": {
+      "sidebar_button": "rail",
+      "space_marks": "letter",
+      "helpers": "show",
+      "pane_gaps": "8"
+    },
+    "main-edited": {
+      "sidebar_button": "rail",
+      "space_marks": "letter",
+      "helpers": "show",
+      "pane_gaps": "8"
+    },
+    "main-edited-2": {
+      "sidebar_button": "rail",
+      "space_marks": "letter",
+      "helpers": "show",
+      "pane_gaps": "8"
+    }
+  },
+  "zoom": 0.8,
+  "sounds": {
+    "enabled": true
+  },
+  "font_size": 14,
+  "font_ligatures": false,
+  "terminal_rtl": false,
+  "terminal_line_height": 1,
+  "terminal_cell_width": 1,
+  "terminal_scroll_speed": 1,
+  "minimum_contrast": 1,
+  "font_weight": 500
+}

@@ -1,0 +1,121 @@
+{
+  "global": {
+    "alt-`": "layout.toggle:sidebar",
+    "alt-1": "terminal",
+    "alt-2": "terminal",
+    "alt-3": "terminal",
+    "alt-4": "terminal",
+    "alt-5": "terminal",
+    "alt-6": "terminal",
+    "alt-7": "terminal",
+    "alt-8": "terminal",
+    "alt-9": "terminal",
+    "alt-h": "tab.prev",
+    "alt-j": "terminal",
+    "alt-k": "terminal",
+    "alt-l": "tab.next",
+    "alt-]": "terminal",
+    "alt-[": "terminal",
+    "alt-left": {
+      "command": "pane.resize",
+      "args": {
+        "direction": "left",
+        "px": 40
+      }
+    },
+    "alt-down": {
+      "command": "pane.resize",
+      "args": {
+        "direction": "down",
+        "px": 40
+      }
+    },
+    "alt-up": {
+      "command": "pane.resize",
+      "args": {
+        "direction": "up",
+        "px": 40
+      }
+    },
+    "alt-right": {
+      "command": "pane.resize",
+      "args": {
+        "direction": "right",
+        "px": 40
+      }
+    },
+    "alt-shift-j": "terminal",
+    "alt-shift-k": "terminal",
+    "ctrl-,": "terminal",
+    "ctrl-+": "app.zoom_in",
+    "ctrl--": "app.zoom_out",
+    "ctrl-0": "app.zoom_reset",
+    "ctrl-=": "terminal",
+    "ctrl-1": "terminal",
+    "ctrl-2": "terminal",
+    "ctrl-3": "terminal",
+    "ctrl-4": "terminal",
+    "ctrl-5": "terminal",
+    "ctrl-6": "terminal",
+    "ctrl-7": "terminal",
+    "ctrl-8": "terminal",
+    "ctrl-9": "terminal",
+    "ctrl-pagedown": "terminal",
+    "ctrl-pageup": "terminal",
+    "ctrl-tab": "terminal",
+    "ctrl-h": "pane.go:left",
+    "ctrl-j": "pane.go:down",
+    "ctrl-k": "pane.go:up",
+    "ctrl-l": "pane.go:right",
+    "ctrl-?": "terminal",
+    "ctrl-shift-pagedown": "terminal",
+    "ctrl-shift-pageup": "terminal",
+    "ctrl-shift-tab": "terminal",
+    "ctrl-shift-/": "terminal",
+    "ctrl-shift-?": "terminal",
+    "ctrl-shift-b": "terminal",
+    "ctrl-shift-n": "terminal",
+    "ctrl-shift-t": "terminal",
+    "ctrl-shift-k": "terminal",
+    "ctrl-shift-p": "terminal",
+    "ctrl-shift-o": "terminal",
+    "ctrl-shift-e": "terminal",
+    "ctrl-shift-w": "terminal",
+    "ctrl-shift-x": "terminal",
+    "ctrl-shift-z": "terminal",
+    "ctrl-shift-l": "terminal",
+    "ctrl-a ]": "space.next",
+    "ctrl-a [": "space.prev",
+    "ctrl-a n": "tab.new",
+    "ctrl-a shift-n": "space.new",
+    "ctrl-a v": {
+      "command": "pane.split",
+      "args": {
+        "direction": "right"
+      }
+    },
+    "ctrl-a s": {
+      "command": "pane.split",
+      "args": {
+        "direction": "down"
+      }
+    },
+    "ctrl-a z": "pane.zoom",
+    "ctrl-a r": "tab.rename",
+    "ctrl-a shift+r": "space.rename",
+    "ctrl-a :": "app.palette",
+    "f2": "terminal",
+    "shift-f2": "terminal"
+  },
+  "terminal": {
+    "ctrl-backspace": "send:\u0017",
+    "ctrl-left": "send:\u001bb",
+    "ctrl-right": "send:\u001bf",
+    "ctrl-shift-c": "terminal.copy",
+    "ctrl-shift-v": "terminal.paste",
+    "ctrl-shift-f": "terminal.search",
+    "ctrl-v": "terminal",
+    "ctrl-insert": "terminal",
+    "shift-insert": "terminal"
+  }
+}

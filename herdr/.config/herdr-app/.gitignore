@@ -1,0 +1,11 @@
+# state
+layouts/.state/
+
+# themes
+themes/*
+!themes/vscode-light.json
+!themes/vscode-dark.json
+
+# layouts
+layouts/*
+!layouts/main.json
