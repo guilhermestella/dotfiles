@@ -5,7 +5,7 @@
   "defaultModel": "nvidia/nemotron-3.5-super-vl:free",
   "collapseChangelog": true,
   "hideThinkingBlock": true,
-  "defaultProvider": "openrouter",
+  "defaultProvider": "opencode-go",
   "defaultTools": [
     "+codemode"
   ],

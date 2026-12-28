@@ -1,6 +1,5 @@
 # Plugins
 /agent/npm/
-/agent/extensions
 
 # Local
 /agent/sessions/
