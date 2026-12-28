@@ -182,7 +182,7 @@
   },
   "traffic_lights": [12, 16],
   "background": "chrome",
-  "terminal_padding": [6, 18],
+  "terminal_padding": [0, 0],
   "children": [
     {
       "id": "sidebar",
@@ -321,14 +321,7 @@
                       },
                       "focus_lone": false,
                       "veil": 0.15,
-                      "lone": true,
-                      "header": {
-                        "content": {
-                          "mod": "sheet-pane"
-                        },
-                        "program_background": true,
-                        "height": 32
-                      }
+                      "lone": true
                     }
                   }
                 },

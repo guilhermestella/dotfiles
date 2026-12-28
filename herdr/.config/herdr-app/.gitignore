@@ -1,11 +1,32 @@
+# files
+AGENTS.md
+herdr.d.ts
+shared.json
+view.json
+window.json
+installed.json
+gpui-kit.d.ts
+update-notes.json
+seen.json
+
+# folders
+data/
+icons/
+telemetry/
+frame/
+update-notes-media/
+
 # state
 layouts/.state/
 
 # themes
-themes/*
+themes/
 !themes/vscode-light.json
 !themes/vscode-dark.json
 
 # layouts
-layouts/*
+layouts/
 !layouts/main.json
+
+# mods
+mods/
