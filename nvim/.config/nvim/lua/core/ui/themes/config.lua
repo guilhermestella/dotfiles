@@ -21,11 +21,8 @@ require("jellybeans").setup {
 require("vscode").setup {
     transparent = true,
     group_overrides = {
-        NeoTreeDimText = { fg = "NONE", bg = require("vscode.colors").get_colors().vscBack },
-        BufferCurrentSign = { fg = "#1f1f1f", bg = "#1f1f1f" },
-        BufferTabpageFill = { fg = "#1f1f1f", bg = "#1f1f1f" },
-        BufferInactiveSign = { fg = "#2d2d2d", bg = "#2d2d2d" },
-        BufferOffset = { fg = "#ffffff", bg = "#1f1f1f", bold = true },
+        NeoTreeDimText = { fg = "NONE", bg = "NONE" },
+        BufferTabpageFill = { fg = "NONE", bg = "NONE" },
         ColorColumn = { bg = "#303030" },
     },
 }
