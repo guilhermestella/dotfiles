@@ -39,10 +39,10 @@
     "ctrl-pagedown": "terminal",
     "ctrl-pageup": "terminal",
     "ctrl-tab": "terminal",
-    "ctrl-h": "smart-splits-backend-herdr.left",
-    "ctrl-j": "smart-splits-backend-herdr.down",
-    "ctrl-k": "smart-splits-backend-herdr.up",
-    "ctrl-l": "smart-splits-backend-herdr.right",
+    "ctrl-h": "smart-splits-backend-herdr.move-left",
+    "ctrl-j": "smart-splits-backend-herdr.move-down",
+    "ctrl-k": "smart-splits-backend-herdr.move-up",
+    "ctrl-l": "smart-splits-backend-herdr.move-right",
 
 
 
