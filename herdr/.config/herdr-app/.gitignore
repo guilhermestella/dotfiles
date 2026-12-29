@@ -18,7 +18,16 @@ layouts/*
 # mods
 !mods/
 mods/*
+
+# mod smart-splits-backend-herdr
 !mods/smart-splits-backend-herdr/
 !mods/smart-splits-backend-herdr/main.js
 !mods/smart-splits-backend-herdr/mod.json
 !mods/smart-splits-backend-herdr/README.md
+
+# mod copy-mode
+!mods/copy-mode/
+!mods/copy-mode/main.js
+!mods/copy-mode/mod.json
+!mods/copy-mode/text.js
+!mods/copy-mode/transitions.js

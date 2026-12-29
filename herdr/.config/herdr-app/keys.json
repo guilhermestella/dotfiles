@@ -43,9 +43,6 @@
     "ctrl-j": "smart-splits-backend-herdr.move-down",
     "ctrl-k": "smart-splits-backend-herdr.move-up",
     "ctrl-l": "smart-splits-backend-herdr.move-right",
-
-
-
     "ctrl-?": "terminal",
     "ctrl-shift-pagedown": "terminal",
     "ctrl-shift-pageup": "terminal",
@@ -81,6 +78,7 @@
     },
     "ctrl-a z": "pane.zoom",
     "ctrl-a r": "tab.rename",
+    "ctrl-a y": "mod.open:copy-mode",
     "ctrl-a shift+r": "space.rename",
     "ctrl-a shift-h": "pane.swap:left",
     "ctrl-a shift-j": "pane.swap:down",
