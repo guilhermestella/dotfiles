@@ -1,12 +1,3 @@
 ---
 nerdfont: true
-theme:
-  scheme: graphite-code
-  mode: dark
-  custom:
-    bg: "#1e1e1e"
-    fg: "#d4d4d4"
-    accent: "#007acc"
-    success: "#4ec9b0"
-    warning: "#dcdcaa"
-    danger: "#f44747"
+theme: phosphor-arcade
