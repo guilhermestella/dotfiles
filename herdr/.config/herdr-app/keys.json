@@ -20,8 +20,16 @@
     "alt-down": "smart-splits-backend-herdr.resize-down",
     "alt-up": "smart-splits-backend-herdr.resize-up",
     "alt-right": "smart-splits-backend-herdr.resize-right",
+    "alt-shift-h": {
+      "command": "tab.move",
+      "args": { "by": -1 }
+    },
     "alt-shift-j": "terminal",
     "alt-shift-k": "terminal",
+    "alt-shift-l": {
+      "command": "tab.move",
+      "args": { "by": 1 }
+    },
     "ctrl-,": "terminal",
     "ctrl-+": "app.zoom_in",
     "ctrl--": "app.zoom_out",
