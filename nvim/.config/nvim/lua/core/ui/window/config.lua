@@ -1,17 +1,9 @@
 require("smart-splits").setup {
     mux = {
-        backend = "smart-splits-backend-tmux",
+        backend = {
+            "smart-splits-backend-tmux",
+            "smart-splits-backend-herdr-app",
+        },
         warn_if_unusable = false,
-    },
-    move = {
-        at_edge = function(ctx)
-            vim.system {
-                "herdr-app",
-                "do",
-                "pane.go",
-                "--direction",
-                ctx.direction,
-            }
-        end,
     },
 }
