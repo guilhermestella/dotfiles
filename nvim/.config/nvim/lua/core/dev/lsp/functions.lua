@@ -62,14 +62,22 @@ end
 -- ════════════════════════════════════════════════════════════════════════════
 -- LSP Actions
 -- ════════════════════════════════════════════════════════════════════════════
-local extract_method =
-    { context = { only = { "refactor.extract.function" }, diagnostics = {} }, apply = true }
-local extract_variable =
-    { context = { only = { "refactor.extract.variable" }, diagnostics = {} }, apply = true }
-local extract_constant =
-    { context = { only = { "refactor.extract.constant" }, diagnostics = {} }, apply = true }
-local organize_imports =
-    { context = { only = { "source.organizeImports" }, diagnostics = {} }, apply = true }
+local extract_method = {
+    context = { only = { "refactor.extract.function" }, diagnostics = {} },
+    apply = true,
+}
+local extract_variable = {
+    context = { only = { "refactor.extract.variable" }, diagnostics = {} },
+    apply = true,
+}
+local extract_constant = {
+    context = { only = { "refactor.extract.constant" }, diagnostics = {} },
+    apply = true,
+}
+local organize_imports = {
+    context = { only = { "source.organizeImports" }, diagnostics = {} },
+    apply = true,
+}
 
 function M.extract_method()
     vim.lsp.buf.code_action(extract_method)

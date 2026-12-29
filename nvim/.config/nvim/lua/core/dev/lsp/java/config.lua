@@ -7,7 +7,9 @@ local home = os.getenv "HOME"
 local mason_packages_path = vim.fn.stdpath "data" .. "/mason/packages"
 
 local function get_launcher(mason_path)
-    return vim.fn.glob(mason_path .. "/jdtls/plugins/org.eclipse.equinox.launcher_*.jar")
+    return vim.fn.glob(
+        mason_path .. "/jdtls/plugins/org.eclipse.equinox.launcher_*.jar"
+    )
 end
 
 local function get_config(mason_path)
@@ -20,11 +22,16 @@ end
 
 local function get_bundles(mason_path)
     local debug_adapter = vim.fn.glob(
-        mason_path .. "/java-debug-adapter/extension/server/com.microsoft.java.debug.plugin-*.jar",
+        mason_path
+            .. "/java-debug-adapter/extension/server/com.microsoft.java.debug.plugin-*.jar",
         true,
         true
     )
-    local test_jars = vim.fn.glob(mason_path .. "/java-test/extension/server/*.jar", true, true)
+    local test_jars = vim.fn.glob(
+        mason_path .. "/java-test/extension/server/*.jar",
+        true,
+        true
+    )
 
     local bundles = debug_adapter or {}
 

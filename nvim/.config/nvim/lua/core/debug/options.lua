@@ -2,10 +2,19 @@ local sign_define = vim.fn.sign_define
 local set_hl = vim.api.nvim_set_hl
 
 sign_define("DapBreakpoint", { text = "●", texthl = "DapBreakpoint" })
-sign_define("DapBreakpointCondition", { text = "◆", texthl = "DapBreakpointCondition" })
+sign_define(
+    "DapBreakpointCondition",
+    { text = "◆", texthl = "DapBreakpointCondition" }
+)
 sign_define("DapLogPoint", { text = "◉", texthl = "DapLogPoint" })
-sign_define("DapStopped", { text = "→", texthl = "DapStopped", linehl = "DapStoppedLine" })
-sign_define("DapBreakpointRejected", { text = "○", texthl = "DapBreakpointRejected" })
+sign_define(
+    "DapStopped",
+    { text = "→", texthl = "DapStopped", linehl = "DapStoppedLine" }
+)
+sign_define(
+    "DapBreakpointRejected",
+    { text = "○", texthl = "DapBreakpointRejected" }
+)
 
 vim.api.nvim_create_autocmd("VimEnter", {
     callback = function()

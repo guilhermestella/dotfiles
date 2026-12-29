@@ -3,7 +3,9 @@ local vscode = require "luasnip.loaders.from_vscode"
 local blink = require "blink.cmp"
 
 vscode.lazy_load()
-vscode.lazy_load { paths = vim.fn.stdpath "config" .. "/lua/core/dev/completion/snippets" }
+vscode.lazy_load {
+    paths = vim.fn.stdpath "config" .. "/lua/core/dev/completion/snippets",
+}
 
 luasnip.setup()
 luasnip.filetype_extend("htmlangular", { "html" })

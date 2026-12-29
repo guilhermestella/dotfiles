@@ -6,8 +6,14 @@ neo_tree.setup {
     event_handlers = {
         { event = fn.explorer_events.FILE_MOVED, handler = fn.on_move },
         { event = fn.explorer_events.FILE_RENAMED, handler = fn.on_move },
-        { event = fn.explorer_events.NEO_TREE_WINDOW_AFTER_OPEN, handler = fn.on_open },
-        { event = fn.explorer_events.NEO_TREE_WINDOW_BEFORE_CLOSE, handler = fn.on_close },
+        {
+            event = fn.explorer_events.NEO_TREE_WINDOW_AFTER_OPEN,
+            handler = fn.on_open,
+        },
+        {
+            event = fn.explorer_events.NEO_TREE_WINDOW_BEFORE_CLOSE,
+            handler = fn.on_close,
+        },
     },
     sources = {
         "filesystem",

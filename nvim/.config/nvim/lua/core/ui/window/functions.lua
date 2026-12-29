@@ -68,7 +68,11 @@ function M.undo_history_selection()
                 end
                 for line in diff:gmatch "[+-].-\n" do
                     local lnum = line:match "^[+-]%s*(%d+)"
-                    if lnum and tonumber(lnum) >= start_line and tonumber(lnum) <= end_line then
+                    if
+                        lnum
+                        and tonumber(lnum) >= start_line
+                        and tonumber(lnum) <= end_line
+                    then
                         return true
                     end
                 end

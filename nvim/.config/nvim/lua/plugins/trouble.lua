@@ -15,7 +15,7 @@ require("trouble").setup {
         },
         qflist = {
             auto_refresh = true,
-        }
+        },
     },
     preview = {
         type = "split",

@@ -37,7 +37,11 @@ vim.api.nvim_create_autocmd({ "BufLeave", "WinLeave" }, {
     group = win_group,
     desc = "Auto save buffer",
     callback = function()
-        if vim.bo.modified and vim.bo.buftype == "" and vim.fn.expand "%" ~= "" then
+        if
+            vim.bo.modified
+            and vim.bo.buftype == ""
+            and vim.fn.expand "%" ~= ""
+        then
             vim.cmd.write { bang = true }
         end
     end,

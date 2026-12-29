@@ -32,5 +32,15 @@ set("v", ">", ">gv")
 -- ════════════════════════════════════════════════════════════════════════════
 set("n", "<A-J>", ":m .+1<CR>==", { silent = true, desc = "Move line down" })
 set("n", "<A-K>", ":m .-2<CR>==", { silent = true, desc = "Move line up" })
-set("v", "<A-J>", ":m '>+1<CR><CR>gv=gv", { silent = true, desc = "Move block down" })
-set("v", "<A-K>", ":m '<-2<CR><CR>gv=gv", { silent = true, desc = "Move block up" })
+set(
+    "v",
+    "<A-J>",
+    ":m '>+1<CR><CR>gv=gv",
+    { silent = true, desc = "Move block down" }
+)
+set(
+    "v",
+    "<A-K>",
+    ":m '<-2<CR><CR>gv=gv",
+    { silent = true, desc = "Move block up" }
+)

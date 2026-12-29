@@ -3,7 +3,13 @@ local M = {}
 local ns = vim.api.nvim_create_namespace "nvim.multicursor"
 
 local function remove_cursor_mark(row, col)
-    local marks = vim.api.nvim_buf_get_extmarks(0, ns, { row - 1, col }, { row - 1, col }, {})
+    local marks = vim.api.nvim_buf_get_extmarks(
+        0,
+        ns,
+        { row - 1, col },
+        { row - 1, col },
+        {}
+    )
     for _, mark in ipairs(marks) do
         vim.api.nvim_buf_del_extmark(0, ns, mark[1])
     end
