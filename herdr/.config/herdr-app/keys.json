@@ -68,8 +68,10 @@
     "ctrl-shift-x": "terminal",
     "ctrl-shift-z": "terminal",
     "ctrl-shift-l": "terminal",
-    "ctrl-a ]": "space.next",
-    "ctrl-a [": "space.prev",
+    "ctrl-alt-j": "space.next",
+    "ctrl-alt-k": "space.prev",
+    "ctrl-alt-shift-j": "agent.next",
+    "ctrl-alt-shift-k": "agent.prev",
     "ctrl-a n": "tab.new",
     "ctrl-a shift-n": "space.new",
     "ctrl-a v": {
