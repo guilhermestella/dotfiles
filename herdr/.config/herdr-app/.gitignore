@@ -21,3 +21,4 @@ mods/*
 !mods/smart-splits-backend-herdr/
 !mods/smart-splits-backend-herdr/main.js
 !mods/smart-splits-backend-herdr/mod.json
+!mods/smart-splits-backend-herdr/README.md
