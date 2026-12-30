@@ -1,7 +1,7 @@
 import { View, div } from "gpui-kit";
 import { focused, keys, nextCommand, panes, run, terminals } from "herdr";
 
-const MOD = "smart-splits-backend-herdr";
+const MOD = "smart-splits-backend-herdr-app";
 
 const COMMANDS = {
   "move-left": { action: "move", direction: "left" },

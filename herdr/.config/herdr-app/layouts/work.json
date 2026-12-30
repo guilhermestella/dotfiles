@@ -394,7 +394,7 @@
     {
       "id": "smart-splits",
       "type": "block",
-      "content": { "mod": "smart-splits-backend-herdr" },
+      "content": { "mod": "smart-splits-backend-herdr-app" },
       "size": { "px": 0 }
     }
   ]
