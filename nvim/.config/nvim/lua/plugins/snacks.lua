@@ -33,6 +33,12 @@ require("snacks").setup {
                     action = ":lua vim.pack.update()",
                 },
                 { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+                {
+                    icon = " ",
+                    key = "<Esc>",
+                    desc = "Close",
+                    action = ":bd",
+                },
             },
         },
         sections = {
