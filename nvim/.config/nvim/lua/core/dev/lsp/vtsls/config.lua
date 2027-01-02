@@ -41,3 +41,5 @@ vim.lsp.config("vtsls", {
         "vue",
     },
 })
+
+vim.lsp.enable "vtsls"

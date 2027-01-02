@@ -14,3 +14,5 @@ vim.lsp.config("lemminx", {
         },
     },
 })
+
+vim.lsp.enable "lemminx"

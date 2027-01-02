@@ -4,3 +4,5 @@ capabilities.textDocument.completion.completionItem.snippetSupport = true
 vim.lsp.config("html", {
     capabilities = capabilities,
 })
+
+vim.lsp.enable "html"

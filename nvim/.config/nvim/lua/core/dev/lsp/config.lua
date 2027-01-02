@@ -44,7 +44,18 @@ local installer_opts = {
 
 local config_opts = {
     automatic_enable = {
-        exclude = { "ts_ls" },
+        exclude = {
+            "cssls",
+            "html",
+            "jdtls",
+            "json-lsp",
+            "lemminx",
+            "lua_ls",
+            "marksman",
+            "rust-analyzer",
+            "vtsls",
+            "yaml-language-server",
+        },
     },
 }
 

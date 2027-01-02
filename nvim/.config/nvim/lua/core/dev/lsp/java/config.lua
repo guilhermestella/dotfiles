@@ -276,3 +276,5 @@ vim.lsp.config("jdtls", {
         end, { buffer = true, desc = "➜ Go to file" })
     end,
 })
+
+vim.lsp.enable "jdtls"
