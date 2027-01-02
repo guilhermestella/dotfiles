@@ -1,0 +1,30 @@
+:root {
+  --mddog-base: github-dark;
+
+  /* VS Code Dark+ palette */
+  --mddog-bg: #1e1e1e;
+  --mddog-fg: #d4d4d4;
+  --mddog-fg-muted: #858585;
+  --mddog-fg-bright: #ffffff;
+  --mddog-selection-bg: #264f78;
+  --mddog-bar-bg: #333333;
+  --mddog-border: #333333;
+  --mddog-skeleton: #333333;
+
+  --mddog-text: #d4d4d4;
+  --mddog-text-muted: #858585;
+  --mddog-heading: #ffffff;
+  --mddog-link: #3794ff;
+  --mddog-accent: #007acc;
+
+  --mddog-code-bg: #2d2d2d;
+  --mddog-pre-bg: #2d2d2d;
+  --mddog-alt-bg: #252526;
+  --mddog-rule: #333333;
+  --mddog-text-selection: #264f78;
+
+  --mddog-font-body: "JetBrains Mono", system-ui;
+  --mddog-font-code: "JetBrains Mono", monospace;
+  --mddog-code-size: 0.85;
+  --mddog-line-height: 1.5;
+}

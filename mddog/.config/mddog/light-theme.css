@@ -1,0 +1,30 @@
+:root {
+  --mddog-base: github-light;
+
+  /* VS Code Light+ palette */
+  --mddog-bg: #ffffff;
+  --mddog-fg: #000000;
+  --mddog-fg-muted: #606060;
+  --mddog-fg-bright: #000000;
+  --mddog-selection-bg: #add6ff;
+  --mddog-bar-bg: #f3f3f3;
+  --mddog-border: #cccccc;
+  --mddog-skeleton: #e7e7e7;
+
+  --mddog-text: #000000;
+  --mddog-text-muted: #606060;
+  --mddog-heading: #000000;
+  --mddog-link: #006ed3;
+  --mddog-accent: #007acc;
+
+  --mddog-code-bg: #f3f3f3;
+  --mddog-pre-bg: #f3f3f3;
+  --mddog-alt-bg: #f7f7f7;
+  --mddog-rule: #cccccc;
+  --mddog-text-selection: #add6ff;
+
+  --mddog-font-body: "JetBrains Mono", system-ui;
+  --mddog-font-code: "JetBrains Mono", monospace;
+  --mddog-code-size: 0.85;
+  --mddog-line-height: 1.5;
+}
